@@ -1,0 +1,1574 @@
+:root {
+  --bg: #ffffff;
+  --bg-elevated: #f5f5f7;
+  --sidebar-bg: #f9f9fb;
+  --card-bg: #ffffff;
+  --dock-bg: rgba(250, 250, 252, 0.88);
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e5e5ea;
+  --accent: #fa2d55;
+  --accent-hover: #e01e45;
+  --accent-soft: rgba(250, 45, 85, 0.12);
+  --o-color: #2563eb;
+  --dlg-ja: #1d1d1f;
+  --dlg-ko: #d61f47;
+  --dlg-tr: #515154;
+  --font-scale: 1;
+  --font-kr: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-jp: "Hiragino Sans", "Noto Sans JP", var(--font-kr);
+  --sidebar-w: 252px;
+}
+
+html.dark,
+body.dark {
+  --bg: #1c1c1e;
+  --bg-elevated: #2c2c2e;
+  --sidebar-bg: #242426;
+  --card-bg: #252528;
+  --dock-bg: rgba(44, 44, 46, 0.9);
+  --ink: #f5f5f7;
+  --muted: #98989d;
+  --line: #38383a;
+  --accent: #fa2d55;
+  --accent-hover: #ff4569;
+  --accent-soft: rgba(250, 45, 85, 0.22);
+  --dlg-ja: #ffffff;
+  --dlg-ko: #ff6482;
+  --dlg-tr: #aeaeb2;
+}
+
+html.offline-mode,
+body.offline-mode {
+  --o-color: #ef4444;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-kr);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* STELLOKE 로고 & O 색상 온라인(파랑)/오프라인(빨강) */
+.stelloke-wordmark,
+.home-wordmark {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.stelloke-wordmark .o-letter,
+.home-wordmark .o-letter {
+  color: var(--o-color);
+  transition: color 0.2s ease;
+}
+
+.brand-logo-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.edge-zone {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 45;
+  touch-action: none;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* ================= 전체 앱 레이아웃 (Apple Music Web 구조) ================= */
+.am-app {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.am-sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 60;
+}
+
+.sb-top {
+  padding: 16px 14px 10px;
+}
+.sb-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sb-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: 19px;
+}
+.sb-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-chip-btn {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sb-chip-btn:hover {
+  border-color: var(--accent);
+}
+.sb-close-btn {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.sb-search-wrap {
+  position: relative;
+}
+.sb-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+#global-search {
+  width: 100%;
+  padding: 7px 26px 7px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+}
+#global-search:focus {
+  border-color: var(--accent);
+}
+.sb-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.sb-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 10px 110px;
+}
+.sb-nav-group {
+  display: grid;
+  gap: 2px;
+}
+.sb-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.sb-nav-item:hover {
+  background: var(--bg-elevated);
+}
+.sb-nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.sb-ico {
+  width: 18px;
+  text-align: center;
+  color: var(--accent);
+  font-size: 14px;
+}
+.sb-section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 8px 6px;
+}
+.sb-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sb-add-pl-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.am-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.mobile-topbar {
+  display: none;
+}
+
+.am-content {
+  flex: 1;
+  padding: 26px 32px 130px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================= 버튼 & 공통 카드 ================= */
+.am-primary-btn {
+  border: 0;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.am-primary-btn:hover {
+  background: var(--accent-hover);
+}
+.am-secondary-btn {
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.am-secondary-btn:hover {
+  border-color: var(--accent);
+}
+.am-danger-btn {
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.am-ghost-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+.am-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.am-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+/* ================= 1. 홈 뷰 ================= */
+.am-home-hero {
+  background: linear-gradient(135deg, var(--bg-elevated), var(--card-bg));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 28px;
+  margin-bottom: 24px;
+}
+.home-logo-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.home-logo-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.home-wordmark {
+  font-size: clamp(36px, 5vw, 56px);
+  margin: 0;
+  line-height: 1;
+}
+.home-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.am-block {
+  margin-bottom: 26px;
+}
+.am-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.am-block-head h2,
+.am-block-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.artist-chip-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.artist-pill {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.artist-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pl-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 14px;
+}
+.pl-card {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pl-card:hover {
+  border-color: var(--accent);
+}
+.pl-card-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fa2d55, #7c3aed);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pl-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pl-card-name {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ================= 2. Apple Music 플레이리스트/노래 테이블 뷰 ================= */
+.pl-hero-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.pl-artwork-box {
+  width: 180px;
+  height: 180px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fa2d55, #6366f1);
+  color: #fff;
+  font-size: 54px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  flex: 0 0 auto;
+}
+.pl-artwork-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pl-hero-meta {
+  flex: 1;
+  min-width: 220px;
+}
+.pl-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.pl-title {
+  margin: 4px 0 6px;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 900;
+}
+.pl-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pl-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.col-filter-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.member-pill-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.member-pill-row button {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.member-pill-row button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.col-filter-checks {
+  display: flex;
+  gap: 12px;
+}
+.am-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.am-check input {
+  accent-color: var(--accent);
+}
+
+.am-track-table-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(90px, 1fr) 82px 96px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.am-track-list,
+.track-list-compact {
+  display: grid;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(90px, 1fr) 82px 96px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.track-row:hover {
+  background: var(--bg-elevated);
+}
+.track-row.playing {
+  background: var(--accent-soft);
+}
+.track-main-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+.track-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #111;
+  flex: 0 0 auto;
+}
+.track-titles {
+  min-width: 0;
+}
+.track-title-text {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-row.playing .track-title-text {
+  color: var(--accent);
+}
+.track-sub-text {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-artist-col {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-align: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.track-badge.none {
+  background: var(--bg-elevated);
+  color: var(--muted);
+}
+.track-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.row-icon-btn {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.row-icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ================= 3. 아티스트 그리드 ================= */
+.section-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.section-top-row h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+}
+.muted-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.artists-full-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.artist-card {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+.artist-card:hover {
+  border-color: var(--accent);
+}
+.artist-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= 4. 가사등록 에디터 ================= */
+.am-pill-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.editor-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+.am-select, .am-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.am-select:focus, .am-textarea:focus {
+  border-color: var(--accent);
+}
+.editor-meta-line {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.editor-feedback {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.preview-list {
+  display: grid;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.preview-item {
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.preview-idx {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.empty-msg {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.guide-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+code {
+  background: var(--bg-elevated);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* ================= 하단 플로팅 미니 플레이어 바 (Apple Music Web Dock) ================= */
+.am-player-dock {
+  position: fixed;
+  left: var(--sidebar-w);
+  right: 0;
+  bottom: 14px;
+  z-index: 70;
+  display: flex;
+  justify-content: center;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.dock-pill {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 960px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.dock-transport {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dock-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dock-btn:hover {
+  background: var(--bg-elevated);
+}
+.dock-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.dock-play-main {
+  font-size: 17px;
+  background: var(--bg-elevated);
+}
+
+.dock-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+.dock-thumb-wrap {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: #111;
+}
+.dock-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dock-expand-badge {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.dock-center:hover .dock-expand-badge {
+  opacity: 1;
+}
+
+.dock-meta {
+  flex: 1;
+  min-width: 0;
+}
+.dock-title-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.dock-title {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-time {
+  font-size: 11px;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+.dock-artist {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock-seek {
+  width: 100%;
+  height: 4px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dock-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dock-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dock-vol-ico {
+  font-size: 13px;
+}
+.dock-vol {
+  width: 68px;
+  height: 4px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ================= 지금 재생 중 전체 시트 (영상 + 가사) ================= */
+.np-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  padding: calc(12px + env(safe-area-inset-top)) 18px 96px;
+}
+.np-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.np-song-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  justify-content: center;
+}
+.member-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.np-title-text {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-top-controls {
+  display: flex;
+  gap: 6px;
+}
+.np-pill-btn {
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.np-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 16px;
+  padding-top: 14px;
+}
+.np-video-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.video-box {
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.video-ratio {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.video-ratio iframe, #yt-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-notice {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #ffe8a3;
+  background: #241b33;
+}
+.np-sub-text {
+  margin: 8px 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.np-lyrics-col {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lyrics-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.lyrics-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.lyrics-speaker {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.lyrics-toggles {
+  display: flex;
+  gap: 4px;
+}
+.vis-btn, .size-btn {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vis-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.lyrics-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.line-box {
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.line-ja {
+  font-family: var(--font-jp);
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 700;
+  color: var(--dlg-ja);
+  white-space: pre-wrap;
+}
+.line-ko {
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 600;
+  color: var(--dlg-ko);
+  margin-top: 3px;
+  white-space: pre-wrap;
+}
+.line-tr {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--dlg-tr);
+  margin-top: 2px;
+  white-space: pre-wrap;
+}
+.hide-ja .line-ja { display: none; }
+.hide-ko .line-ko { display: none; }
+.hide-tr .line-tr { display: none; }
+
+/* ================= 큐 팝오버 & 플레이리스트 모달 ================= */
+.queue-popover {
+  position: fixed;
+  right: 24px;
+  bottom: 92px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  max-height: 55vh;
+  z-index: 75;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.queue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.queue-list {
+  overflow-y: auto;
+  padding: 6px;
+  display: grid;
+  gap: 4px;
+}
+.queue-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.queue-item:hover {
+  background: var(--bg-elevated);
+}
+.queue-item.current {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.am-modal {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.modal-song-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.modal-pl-list {
+  display: grid;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+.modal-pl-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.modal-pl-btn:hover {
+  border-color: var(--accent);
+}
+.modal-new-row {
+  display: flex;
+  gap: 6px;
+}
+.modal-new-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+/* ================= 모바일 탭바 & 반응형 (iOS Apple Music 스타일) ================= */
+.mobile-tabbar {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .am-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-102%);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .am-sidebar.open {
+    transform: translateX(0);
+  }
+  .sb-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .mobile-icon-btn {
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    color: var(--ink);
+    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .mobile-brand-center {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 17px;
+  }
+
+  .am-content {
+    padding: 16px 14px 150px;
+  }
+
+  .am-track-table-head {
+    display: none;
+  }
+  .track-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 8px 6px;
+  }
+  .track-artist-col,
+  .track-badge {
+    display: none;
+  }
+
+  /* 모바일 하단 미니 플레이어 도크 */
+  .am-player-dock {
+    left: 0;
+    right: 0;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    padding: 0 8px;
+  }
+  .dock-pill {
+    padding: 6px 10px;
+    border-radius: 14px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .dock-transport {
+    order: 2;
+    gap: 2px;
+  }
+  #dock-shuffle,
+  #dock-repeat,
+  .dock-vol-wrap {
+    display: none;
+  }
+  .dock-center {
+    order: 1;
+  }
+  .dock-right {
+    order: 3;
+  }
+  .dock-seek,
+  .dock-time {
+    display: none;
+  }
+
+  /* 모바일 하단 탭바 */
+  .mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(52px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 72;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .m-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .m-tab-ico {
+    font-size: 16px;
+  }
+  .m-tab.active {
+    color: var(--accent);
+  }
+
+  /* 좁은 창 / 모바일 세로모드: 영상은 위에 고정, 가사 영역만 내부 스크롤 */
+  .np-sheet {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  .np-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .np-video-col {
+    flex: 0 0 auto;
+    width: 100%;
+    z-index: 5;
+  }
+  .video-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .video-ratio {
+    position: relative;
+    width: 100%;
+    max-width: calc(30dvh * 16 / 9);
+    aspect-ratio: 16 / 9;
+    min-height: 175px;
+    max-height: 30dvh;
+  }
+  .np-lyrics-col {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+/* 모바일 가로모드: 데스크탑처럼 왼쪽 영상 + 오른쪽 가사창 배치 */
+@media (max-width: 960px) and (orientation: landscape) {
+  .np-sheet {
+    padding: 8px 12px 72px;
+  }
+  .np-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.95fr);
+    gap: 10px;
+    padding-top: 8px;
+  }
+  .video-box {
+    max-height: calc(100dvh - 125px);
+  }
+  .video-ratio {
+    max-width: 100%;
+    max-height: calc(100dvh - 125px);
+  }
+  .np-sub-text {
+    display: none;
+  }
+  .mobile-tabbar {
+    display: none;
+  }
+  .am-player-dock {
+    bottom: 6px;
+  }
+}
+
+
+body,
+.am-sidebar,
+.am-main-wrap,
+.am-card,
+.dock-pill,
+.sb-nav-item,
+.am-primary-btn,
+.member-pill-row button.active {
+  transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+}
+
+.artist-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.home-artist-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+
+.am-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.am-input:focus {
+  border-color: var(--accent);
+}
+.editor-mode-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.ed-mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ed-mode-tab.active {
+  background: var(--accent);
+  color: #ffffff;
+}
